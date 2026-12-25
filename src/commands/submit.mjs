@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runBuild } from './build.mjs';
 import { validateProject } from './validate.mjs';
+import { extractPackageNodes } from '../lib/extractNodes.mjs';
 
 const COMMUNITY_REPO = 'https://github.com/williamroque/Gravity-Dock-Community';
 
@@ -50,6 +51,7 @@ export async function runSubmit(_args = [], cwd = process.cwd()) {
             official: false,
             minAppVersion: manifest.minAppVersion || '1.1.0',
             permissions: Array.isArray(manifest.permissions) ? manifest.permissions : [],
+            nodes: extractPackageNodes(cwd),
         };
 
         const registryFile = path.join(cwd, `${manifest.id}.registry.json`);
