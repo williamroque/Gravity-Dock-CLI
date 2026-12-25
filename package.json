@@ -1,6 +1,6 @@
 {
   "name": "@gravitydock/cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unified scaffolding, dev sync, deterministic bundling, validation, and submission CLI for Gravity Dock extensions.",
   "type": "module",
   "license": "MIT",
