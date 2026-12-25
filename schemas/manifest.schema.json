@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gravity Dock Package Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "main", "permissions"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9._-]+$", "minLength": 3, "maxLength": 100 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$" },
+    "description": { "type": "string", "maxLength": 500 },
+    "author": { "type": "string", "maxLength": 120 },
+    "license": { "type": "string", "maxLength": 32 },
+    "minAppVersion": { "type": "string", "maxLength": 32 },
+    "main": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "ui": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "fs:read",
+          "fs:write",
+          "fs:manage",
+          "fs:delete",
+          "net:fetch",
+          "clipboard:read",
+          "clipboard:write",
+          "shell:exec",
+          "query",
+          "query:read",
+          "query:write"
+        ]
+      }
+    },
+    "ioTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "color": { "type": "string" },
+          "compatibleWith": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "themeVariables": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "type"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["string", "number", "boolean", "select", "password"] },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

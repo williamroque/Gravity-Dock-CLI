@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.gdpkg
+*.gdtheme
+*.gdsnip
+*.gdstamps
+*.registry.json
+.DS_Store

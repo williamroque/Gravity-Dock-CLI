@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@gravitydock/types/schemas/stamp-pack.schema.json",
+  "id": "__SLUG__",
+  "name": "__NAME__",
+  "version": "1.0.0",
+  "author": "__AUTHOR__",
+  "description": "A Gravity Dock Sketch Cell stamp pack.",
+  "defaultCategory": "General",
+  "stamps": [
+    {
+      "file": "svgs/sample.svg",
+      "name": "Sample Star",
+      "trigger": "__SLUG__-sample",
+      "category": "General",
+      "colorMode": "semantic",
+      "mode": "convert",
+      "scale": 1
+    }
+  ]
+}

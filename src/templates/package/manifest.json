@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/@gravitydock/types/schemas/manifest.schema.json",
+  "id": "__ID__",
+  "name": "__NAME__",
+  "version": "1.0.0",
+  "description": "A Gravity Dock package.",
+  "author": "__AUTHOR__",
+  "license": "MIT",
+  "minAppVersion": "1.1.0",
+  "main": "dist/index.js",
+  "permissions": []
+}
