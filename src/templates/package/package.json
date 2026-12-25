@@ -5,10 +5,10 @@
   "license": "MIT",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "gd dev",
-    "build": "gd build",
-    "build:gdpkg": "gd build",
-    "validate": "gd validate"
+    "dev": "gravity dev",
+    "build": "gravity build",
+    "build:gdpkg": "gravity build",
+    "validate": "gravity validate"
   },
   "devDependencies": {
     "@gravitydock/cli": "^1.0.0",

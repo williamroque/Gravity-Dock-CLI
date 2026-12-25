@@ -96,7 +96,7 @@ export async function bundleAndPackPackage(cwd = process.cwd()) {
 export async function createWatchContexts(cwd = process.cwd(), onRebuild) {
     const { manifest, mainOptions, uiOptions } = resolvePackageBuildOptions(cwd);
     const notifyPlugin = {
-        name: 'gd-notify',
+        name: 'gravity-notify',
         setup(build) {
             build.onEnd((result) => {
                 if (typeof onRebuild === 'function') {

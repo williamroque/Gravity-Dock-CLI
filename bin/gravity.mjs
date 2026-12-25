@@ -8,10 +8,10 @@ const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'
 
 function printHelp() {
     console.log([
-        `Gravity Dock CLI (gd) v${pkg.version}`,
+        `Gravity Dock CLI (gravity) v${pkg.version}`,
         '',
         'Usage:',
-        '  gd <command> [options]',
+        '  gravity <command> [options]',
         '',
         'Commands:',
         '  create [type]       Scaffold a new package, theme, snippets, or stamps project',

@@ -23,8 +23,8 @@ npx create-gravitydock
 
 | Command | Description |
 | --- | --- |
-| `gd create [type]` | Interactive scaffold wizard (`package`, `theme`, `snippets`, `stamps`). |
-| `gd dev` | Watch source files, rebuild, and sync directly into Gravity Dock's `userData/` directory. Click **Reload** in Settings / Space Theme Manager to apply changes. |
-| `gd build` | Auto-detect project type and build a deterministic `.gdpkg` / `.gdtheme` / `.gdsnip` / `.gdstamps` archive with SHA-256 output. |
-| `gd validate [--strict]` | Run JSON Schema, SVG/Space Theme CSS sanitization, regex, zip-slip, and `window.gravityDock.*` permission scans. |
-| `gd submit` | Validate strictly, compute SHA-256 and commit metadata, generate `<id>.registry.json` (for packages), and print a pre-filled `Gravity-Dock-Community` submission URL. |
+| `gravity create [type]` | Interactive scaffold wizard (`package`, `theme`, `snippets`, `stamps`). |
+| `gravity dev` | Watch source files, rebuild, and sync directly into Gravity Dock's `userData/` directory. Click **Reload** in Settings / Space Theme Manager to apply changes. |
+| `gravity build` | Auto-detect project type and build a deterministic `.gdpkg` / `.gdtheme` / `.gdsnip` / `.gdstamps` archive with SHA-256 output. |
+| `gravity validate [--strict]` | Run JSON Schema, SVG/Space Theme CSS sanitization, regex, zip-slip, and `window.gravityDock.*` permission scans. |
+| `gravity submit` | Validate strictly, compute SHA-256 and commit metadata, generate `<id>.registry.json` (for packages), and print a pre-filled `Gravity-Dock-Community` submission URL. |

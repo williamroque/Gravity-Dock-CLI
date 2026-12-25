@@ -28,7 +28,7 @@ export async function runSubmit(_args = [], cwd = process.cwd()) {
     if (valRes.type === 'package') {
         const status = execSync('git status --porcelain', { cwd, encoding: 'utf8' }).trim();
         if (status) {
-            throw new Error('Git working tree is not clean. Commit and push your changes before running gd submit.');
+            throw new Error('Git working tree is not clean. Commit and push your changes before running gravity submit.');
         }
 
         const commit = execSync('git rev-parse HEAD', { cwd, encoding: 'utf8' }).trim();

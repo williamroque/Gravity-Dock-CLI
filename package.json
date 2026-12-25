@@ -12,8 +12,9 @@
     "url": "git+https://github.com/williamroque/Gravity-Dock-CLI.git"
   },
   "bin": {
-    "gd": "./bin/gd.mjs",
-    "create-gravitydock": "./bin/gd.mjs"
+    "gravity": "./bin/gravity.mjs",
+    "gravitydock": "./bin/gravity.mjs",
+    "create-gravitydock": "./bin/gravity.mjs"
   },
   "files": [
     "bin",

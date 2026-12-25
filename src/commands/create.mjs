@@ -107,7 +107,7 @@ export async function runCreate(args = []) {
     console.log(`  cd ${path.relative(process.cwd(), dir) || '.'}`);
     if (type === 'package') {
         console.log('  npm install');
-        console.log('  npx gd dev');
+        console.log('  npm run dev');
     } else {
         console.log('  npx @gravitydock/cli validate');
         console.log('  npx @gravitydock/cli build');

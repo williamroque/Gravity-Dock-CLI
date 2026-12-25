@@ -30,7 +30,7 @@ export function validateProject(cwd = process.cwd()) {
             errors.push(...scan.errors);
             warnings.push(...scan.warnings);
         } else {
-            warnings.push(`built bundle not found at ${data.main} (run 'gd build' for full bundle scan)`);
+            warnings.push(`built bundle not found at ${data.main} (run 'gravity build' for full bundle scan)`);
         }
 
         const gdpkgPath = path.join(cwd, `${data.id}.gdpkg`);
