@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build package artifact
+        run: npm run build
+
+      - name: Validate strictly
+        run: npm run validate -- --strict
+
+      - name: Compute checksum and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PKG_ID=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).id")
+          ARTIFACT="${PKG_ID}.gdpkg"
+          sha256sum "$ARTIFACT" > "${ARTIFACT}.sha256"
+          gh release upload "${{ github.event.release.tag_name }}" "$ARTIFACT" "${ARTIFACT}.sha256" --clobber
+
+      - name: Notify Gravity-Dock-Community registry
+        env:
+          COMMUNITY_ISSUE_TOKEN: ${{ secrets.COMMUNITY_ISSUE_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if [ -z "$COMMUNITY_ISSUE_TOKEN" ]; then
+            echo "COMMUNITY_ISSUE_TOKEN secret not set; skipping automatic registry issue."
+            echo "To submit manually, run: npx gravity submit"
+            exit 0
+          fi
+
+          PKG_ID=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).id")
+          PKG_NAME=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).name")
+          PKG_VERSION=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).version")
+          PKG_LICENSE=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).license || 'MIT'")
+          PKG_PERMS=$(node -p "(JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).permissions || []).join('\n')")
+
+          BODY=$(cat <<EOF
+          ### Package ID
+
+          ${PKG_ID}
+
+          ### GitHub Repository URL
+
+          ${REPO_URL}
+
+          ### Release Tag
+
+          ${TAG_NAME}
+
+          ### Commit SHA (40 hex chars)
+
+          ${COMMIT_SHA}
+
+          ### SPDX License
+
+          ${PKG_LICENSE}
+
+          ### Declared Permissions (one per line, or leave empty)
+
+          ${PKG_PERMS}
+          EOF
+          )
+
+          GH_TOKEN="$COMMUNITY_ISSUE_TOKEN" gh issue create \
+            --repo williamroque/Gravity-Dock-Community \
+            --title "[Package]: ${PKG_NAME} v${PKG_VERSION}" \
+            --label "submission,package" \
+            --body "$BODY"
